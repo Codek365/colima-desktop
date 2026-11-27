@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colima Desktop | Open-Source OrbStack-Style UI for Colima &amp; Docker</title>
+  <meta name="description" content="Fast, MIT-licensed desktop UI inspired by OrbStack, powered by open-source Colima, Lima, and Docker for macOS (Apple Silicon and Intel), Windows (WSL2), and Linux.">
+  <link rel="canonical" href="https://codek365.github.io/colima-desktop/">
+  <link rel="alternate" type="text/markdown" href="https://codek365.github.io/colima-desktop/index.html.md" title="Colima Desktop Markdown Overview">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Colima Desktop | Open-Source OrbStack-Style UI for Colima &amp; Docker">
+  <meta property="og:description" content="Manage Compose stacks, live logs, embedded PTY shells, image layers, and Colima VMs across macOS, Windows (WSL2), and Linux. Free and MIT-licensed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codek365.github.io/colima-desktop/">
+  <meta property="og:site_name" content="Colima Desktop">
+  <meta property="og:image" content="https://codek365.github.io/colima-desktop/assets/og-card.png">
+  <meta property="og:image:alt" content="Colima Desktop overview card showing open-source MIT license and multi-platform support for macOS, Windows, and Linux">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Colima Desktop | Open-Source OrbStack-Style UI for Colima &amp; Docker">
+  <meta name="twitter:description" content="Fast, MIT-licensed desktop GUI over Colima, Lima, and Docker for macOS, Windows (WSL2), and Linux.">
+  <meta name="twitter:image" content="https://codek365.github.io/colima-desktop/assets/og-card.png">
+
+  <!-- Structured Data for Search & AI Answer Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://codek365.github.io/colima-desktop/#website",
+        "name": "Colima Desktop",
+        "url": "https://codek365.github.io/colima-desktop/",
+        "description": "OrbStack-style open-source desktop UI powered by Colima, Lima, and Docker."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://codek365.github.io/colima-desktop/#author",
+        "name": "Codek365",
+        "url": "https://github.com/Codek365"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://codek365.github.io/colima-desktop/#app",
+        "name": "Colima Desktop",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Container Management",
+        "operatingSystem": "macOS 14+, Windows 10/11 (WSL2), Linux (x86_64, ARM64)",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "url": "https://codek365.github.io/colima-desktop/",
+        "downloadUrl": "https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0",
+        "codeRepository": "https://github.com/Codek365/colima-desktop",
+        "screenshot": "https://codek365.github.io/colima-desktop/assets/showcase-containers.png",
+        "author": { "@id": "https://codek365.github.io/colima-desktop/#author" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Docker Compose stack grouping with one-click start, stop, and restart",
+          "Live streaming container logs with ANSI color parsing",
+          "Interactive embedded PTY terminal for containers and Colima SSH",
+          "Real-time CPU, memory, network I/O, and block I/O telemetry sparklines",
+          "Container filesystem browser with text preview and docker cp export",
+          "Colima VM profile creation, CPU/RAM/Disk tuning, Kubernetes toggle, and colima.yaml editor",
+          "Native SwiftUI macOS build and cross-platform Electron build for Windows (WSL2) and Linux"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0e16;
+      --bg-elevated: #111623;
+      --bg-card: #161d2e;
+      --bg-code: #080b12;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #eef2fb;
+      --text-muted: #98a4bc;
+      --text-soft: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --indigo: #4f46e5;
+      --indigo-bright: #818cf8;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --radius: 12px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 70% 45% at 78% 10%, rgba(16, 185, 129, 0.12), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 14% 28%, rgba(99, 102, 241, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--emerald-bright);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 68px;
+      background: rgba(11, 14, 22, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald-bright);
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .pill-link:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #051b11;
+    }
+    .btn-primary:hover {
+      background: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: #1d263b;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100dvh - 68px);
+      display: flex;
+      align-items: center;
+      padding: 48px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.28fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.4vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 52ch;
+      text-wrap: pretty;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Interactive Screenshot Stage */
+    .stage {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #0d111b;
+      border-bottom: 1px solid var(--border);
+    }
+    .stage-tab {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stage-tab[aria-selected="true"] {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: var(--text);
+    }
+    .stage-frame {
+      position: relative;
+      background: #0a0d15;
+    }
+    .stage-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 36px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* AI Agent Discovery Panel */
+    .ax-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .panel p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+    .ax-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ai-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .ai-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .ai-chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .status-note {
+      min-height: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald-bright);
+    }
+    .surface-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .surface-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .surface-item code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--cyan);
+    }
+    .surface-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Downloads */
+    .os-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .os-tab {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .os-tab[aria-selected="true"] {
+      background: var(--indigo);
+      border-color: var(--indigo-bright);
+      color: #ffffff;
+    }
+    .hero-grid > *, .ax-grid > *, .dl-panel > *, .chapter > * {
+      min-width: 0;
+    }
+    .dl-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+    .dl-cards {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .dl-title {
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    .dl-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .code-box {
+      max-width: 100%;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #d8e2f3;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* Feature Showcase Rows */
+    .chapters {
+      display: grid;
+      gap: 56px;
+    }
+    .chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .chapter.reverse .chapter-media { order: -1; }
+    .chapter-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--indigo-bright);
+      margin-bottom: 8px;
+    }
+    .chapter h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .chapter p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+    }
+    .chapter ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      display: grid;
+      gap: 6px;
+      font-size: 14.5px;
+    }
+    .chapter-media {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #090c14;
+    }
+    .chapter-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: var(--font-display);
+      font-weight: 700;
+      background: #141a29;
+    }
+    tr:last-child td { border-bottom: none; }
+    .col-highlight { color: var(--emerald-bright); font-weight: 600; }
+
+    /* Community CTA */
+    .community-box {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16), transparent 45%),
+        var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .community-box h2 { margin-bottom: 8px; }
+    .community-box p { margin: 0; color: var(--text-muted); max-width: 60ch; }
+
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .ax-grid, .dl-panel, .chapter {
+        grid-template-columns: 1fr;
+      }
+      .chapter.reverse .chapter-media { order: 0; }
+      .nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="Colima Desktop icon" width="30" height="30">
+        <span>Colima Desktop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#ai-agents">AI Discovery</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#comparison">Compare</a>
+        <a href="#contribute">Community</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="pill-link" href="llms.txt">llms.txt</a>
+        <a class="btn btn-secondary" href="https://github.com/Codek365/colima-desktop">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" style="border-top:none;">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">MIT License · macOS · Windows · Linux</span>
+          <h1>OrbStack-style container UI powered by Colima and Docker.</h1>
+          <p class="hero-sub">
+            Manage Compose stacks, streaming logs, interactive shells, image layers, and Colima VMs without proprietary runtime lock-in.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#downloads">Download v1.0.0</a>
+            <a class="btn btn-secondary" href="https://github.com/Codek365/colima-desktop">Star on GitHub</a>
+          </div>
+        </div>
+
+        <div class="stage" aria-label="Interactive product screenshot preview">
+          <div class="stage-tabs" role="tablist" aria-label="Application screens">
+            <button class="stage-tab" role="tab" aria-selected="true" data-img="assets/showcase-containers.png" data-alt="Colima Desktop Containers view showing Compose stacks, workload icons, port pills, and live logs">Containers &amp; Logs</button>
+            <button class="stage-tab" role="tab" aria-selected="false" data-img="assets/showcase-stats.png" data-alt="Colima Desktop Stats view showing live CPU and Memory sparklines alongside Network and Block I/O">Live Stats</button>
+            <button class="stage-tab" role="tab" aria-selected="false" data-img="assets/showcase-images.png" data-alt="Colima Desktop Images view showing pulled container images and layer history">Image Layers</button>
+            <button class="stage-tab" role="tab" aria-selected="false" data-img="assets/showcase-machines.png" data-alt="Colima Desktop Machines view showing colima.yaml configuration editor">Colima VMs</button>
+          </div>
+          <div class="stage-frame">
+            <img id="stage-preview" src="assets/showcase-containers.png" alt="Colima Desktop Containers view showing Compose stacks, workload icons, port pills, and live logs" width="1240" height="780">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Agent & LLM Discovery -->
+    <section id="ai-agents">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for developers and AI coding agents.</h2>
+          <p class="section-desc">
+            Every specification, installation command, and architecture note is published in clean Markdown so assistants and search engines can read and cite the project accurately.
+          </p>
+        </div>
+
+        <div class="ax-grid">
+          <div class="panel">
+            <h3>Give any AI assistant instant context</h3>
+            <p>
+              Copy the structured Markdown brief or open the project directly in your preferred AI workspace to evaluate Colima Desktop as a Docker Desktop or OrbStack alternative.
+            </p>
+            <div class="ax-actions">
+              <button type="button" class="btn btn-primary" id="copy-ai-brief">Copy Brief for AI</button>
+              <a class="btn btn-secondary" href="index.html.md">View as Markdown</a>
+            </div>
+            <div id="copy-status" class="status-note" aria-live="polite"></div>
+            <div class="ai-links" aria-label="Open in AI assistants">
+              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/?q=Summarize+Colima+Desktop+features,+supported+platforms,+and+installation+from+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt">Ask ChatGPT</a>
+              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://claude.ai/new?q=Read+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt+and+summarize+how+Colima+Desktop+compares+to+Docker+Desktop+and+OrbStack">Ask Claude</a>
+              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://www.perplexity.ai/search?q=Colima+Desktop+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt">Ask Perplexity</a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Machine-readable endpoints</h3>
+            <p>Follows the llmstxt.org specification with static Markdown twins and open crawler rules.</p>
+            <ul class="surface-list">
+              <li class="surface-item">
+                <code><a href="llms.txt">/llms.txt</a></code>
+                <span>Curated index for LLM tools</span>
+              </li>
+              <li class="surface-item">
+                <code><a href="llms-full.txt">/llms-full.txt</a></code>
+                <span>Complete inline documentation</span>
+              </li>
+              <li class="surface-item">
+                <code><a href="install.md">/install.md</a></code>
+                <span>CLI prerequisites &amp; checksums</span>
+              </li>
+              <li class="surface-item">
+                <code><a href="architecture.md">/architecture.md</a></code>
+                <span>SwiftUI &amp; Electron architecture</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <h2>Native speed on macOS. Full coverage on Windows and Linux.</h2>
+          <p class="section-desc">
+            Pick your platform to download verified v1.0.0 binaries from GitHub Releases or run the CLI prerequisites.
+          </p>
+        </div>
+
+        <div class="os-tabs" role="tablist" aria-label="Operating system downloads">
+          <button class="os-tab" role="tab" aria-selected="true" data-os="mac-native">macOS Native (SwiftUI)</button>
+          <button class="os-tab" role="tab" aria-selected="false" data-os="mac-cross">macOS Cross-Platform</button>
+          <button class="os-tab" role="tab" aria-selected="false" data-os="linux">Linux (x64 &amp; ARM64)</button>
+          <button class="os-tab" role="tab" aria-selected="false" data-os="windows">Windows (WSL2)</button>
+        </div>
+
+        <div class="dl-panel" id="dl-panel">
+          <div class="dl-cards" id="dl-cards"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-muted);" id="dl-cli-title">Prerequisites</div>
+            <pre class="code-box" id="dl-cli-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Designed for fast local container workflows.</h2>
+          <p class="section-desc">
+            Every pane stays responsive by polling container metadata separately from container stats and streaming output directly from Colima and Docker sockets.
+          </p>
+        </div>
+
+        <div class="chapters">
+          <article class="chapter">
+            <div>
+              <div class="chapter-tag">COMPOSE STACKS &amp; LOGS</div>
+              <h3>Group services by Compose project and jump straight to localhost.</h3>
+              <p>
+                Containers sharing <code>com.docker.compose.project</code> fold cleanly under collapsible stack headers with start, stop, and restart controls.
+              </p>
+              <ul>
+                <li>Dual-stack IPv4 and IPv6 port bindings deduplicated into clean pills</li>
+                <li>HTTP ports open in your browser on click; database ports copy <code>localhost:port</code></li>
+                <li>Live <code>docker logs -f</code> stream with search and ANSI color parsing</li>
+              </ul>
+            </div>
+            <div class="chapter-media">
+              <img src="assets/showcase-containers.png" alt="Compose stack grouping and live container logs in Colima Desktop" loading="lazy" width="1240" height="780">
+            </div>
+          </article>
+
+          <article class="chapter reverse">
+            <div>
+              <div class="chapter-tag">LIVE TELEMETRY &amp; TERMINAL</div>
+              <h3>Inspect real-time CPU and RAM sparklines or drop into a PTY shell.</h3>
+              <p>
+                Attach an interactive shell directly inside any running container or SSH into your Colima VM without leaving the inspector.
+              </p>
+              <ul>
+                <li>POSIX <code>forkpty</code> terminal in the native macOS SwiftUI build</li>
+                <li><code>@xterm/xterm</code> interactive shell across Windows (WSL2), macOS, and Linux</li>
+                <li>Environment variable viewer with one-click secret masking and <code>.env</code> copy</li>
+              </ul>
+            </div>
+            <div class="chapter-media">
+              <img src="assets/showcase-stats.png" alt="Live CPU, memory, network I/O, and block I/O telemetry cards" loading="lazy" width="1240" height="780">
+            </div>
+          </article>
+
+          <article class="chapter">
+            <div>
+              <div class="chapter-tag">IMAGES, VOLUMES &amp; NETWORKS</div>
+              <h3>Inspect layer sizes, trace volume mounts, and reclaim disk space.</h3>
+              <p>
+                Pull images with streaming progress, inspect Dockerfile layer history, launch containers with custom ports and env vars, and prune unused assets safely.
+              </p>
+              <ul>
+                <li>Cross-reference every local volume with the containers mounting it</li>
+                <li>Browse container filesystems and export files via <code>docker cp</code></li>
+                <li>Inspect network IPAM subnets, gateways, and attached containers</li>
+              </ul>
+            </div>
+            <div class="chapter-media">
+              <img src="assets/showcase-images.png" alt="Docker image list and Dockerfile layer size breakdown" loading="lazy" width="1240" height="780">
+            </div>
+          </article>
+
+          <article class="chapter reverse">
+            <div>
+              <div class="chapter-tag">COLIMA VM CONTROL</div>
+              <h3>Tune CPU, RAM, disk, Kubernetes, and <code>colima.yaml</code> in one place.</h3>
+              <p>
+                Create multiple Colima profiles, switch active Docker sockets, toggle Kubernetes (k3s), or edit your YAML configuration directly.
+              </p>
+              <ul>
+                <li>Supports macOS Virtualization.Framework (<code>vz</code>), QEMU, and <code>virtiofs</code></li>
+                <li>Live guest VM load average, memory utilization, and root disk usage</li>
+                <li>Automatic fallback to native Docker Engine on Linux and WSL2 bridge on Windows</li>
+              </ul>
+            </div>
+            <div class="chapter-media">
+              <img src="assets/showcase-machines.png" alt="Colima VM configuration editor showing colima.yaml" loading="lazy" width="1240" height="780">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section id="comparison">
+      <div class="container">
+        <div class="section-head">
+          <h2>How Colima Desktop compares.</h2>
+          <p class="section-desc">
+            Keep the clean desktop ergonomics developers like in OrbStack while staying 100% open source on Colima, Lima, and Docker.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-highlight">Colima Desktop</th>
+                <th>Docker Desktop</th>
+                <th>OrbStack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>License</td>
+                <td class="col-highlight">MIT (Open Source)</td>
+                <td>Proprietary (Subscription required at scale)</td>
+                <td>Proprietary (Commercial license required)</td>
+              </tr>
+              <tr>
+                <td>Core Runtime</td>
+                <td class="col-highlight">Colima + Lima + Docker CLI</td>
+                <td>Custom Docker VM</td>
+                <td>Closed macOS VM</td>
+              </tr>
+              <tr>
+                <td>Supported OS</td>
+                <td class="col-highlight">macOS, Windows (WSL2), Linux</td>
+                <td>macOS, Windows, Linux</td>
+                <td>macOS only</td>
+              </tr>
+              <tr>
+                <td>macOS Native Download</td>
+                <td class="col-highlight">~2.9 MB (arm64 DMG) / 4.2 MB (Universal)</td>
+                <td>500+ MB</td>
+                <td>~35 MB</td>
+              </tr>
+              <tr>
+                <td>Compose Grouping &amp; Port Pills</td>
+                <td class="col-highlight">Included</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Embedded PTY Shell &amp; File Browser</td>
+                <td class="col-highlight">Included</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="contribute">
+      <div class="container">
+        <div class="community-box">
+          <div>
+            <h2>Open-source and looking for contributors.</h2>
+            <p>
+              Test Colima Desktop on Apple Silicon, Intel Macs, WSL2, or Linux distributions, report edge cases, or pick up a feature in SwiftUI or TypeScript.
+            </p>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://github.com/Codek365/colima-desktop/blob/main/CONTRIBUTING.md">Read Contributing Guide</a>
+            <a class="btn btn-secondary" href="https://github.com/Codek365/colima-desktop/issues">Open an Issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Colima Desktop · MIT License · Built on open-source Colima, Lima, and Docker.</div>
+      <div class="footer-links">
+        <a href="https://github.com/Codek365/colima-desktop">Repository</a>
+        <a href="https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0">Releases</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="llms-full.txt">llms-full.txt</a>
+        <a href="install.md">Install Docs</a>
+        <a href="architecture.md">Architecture</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const stageTabs = document.querySelectorAll('.stage-tab');
+    const stageImg = document.getElementById('stage-preview');
+    stageTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        stageTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        stageImg.src = tab.dataset.img;
+        stageImg.alt = tab.dataset.alt;
+      });
+    });
+
+    const releaseBase = 'https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/';
+    const downloadsByOS = {
+      'mac-native': {
+        cards: [
+          { title: 'Universal (Apple Silicon + Intel)', meta: '4.2 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.0.0-macos-universal.dmg' },
+          { title: 'Apple Silicon (arm64)', meta: '2.9 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.0.0-macos-arm64.dmg' },
+          { title: 'Intel (x86_64)', meta: '3.0 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.0.0-macos-x86_64.dmg' }
+        ],
+        cliTitle: 'macOS Quick Start (Homebrew + Colima)',
+        cli: 'brew install colima docker\ncolima start\n\n# Verify checksum after download:\ncurl -fsSLO ' + releaseBase + 'SHA256SUMS.txt\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing'
+      },
+      'mac-cross': {
+        cards: [
+          { title: 'Apple Silicon (arm64)', meta: '102 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.0.0-mac-arm64.dmg' },
+          { title: 'Intel (x64)', meta: '107 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.0.0-mac-x64.dmg' },
+          { title: 'Apple Silicon Archive', meta: '99 MB · .zip', file: 'Colima-Desktop-1.0.0-mac-arm64.zip' }
+        ],
+        cliTitle: 'macOS Cross-Platform Notes',
+        cli: 'brew install colima docker\ncolima start\n# Uses ~/.colima/default/docker.sock automatically'
+      },
+      'linux': {
+        cards: [
+          { title: 'Linux x86_64 AppImage', meta: '112 MB · Portable binary', file: 'Colima-Desktop-1.0.0-linux-x86_64.AppImage' },
+          { title: 'Debian / Ubuntu amd64', meta: '77 MB · .deb package', file: 'Colima-Desktop-1.0.0-linux-amd64.deb' },
+          { title: 'Linux ARM64 AppImage', meta: '113 MB · Portable binary', file: 'Colima-Desktop-1.0.0-linux-arm64.AppImage' },
+          { title: 'Debian / Ubuntu ARM64', meta: '76 MB · .deb package', file: 'Colima-Desktop-1.0.0-linux-arm64.deb' }
+        ],
+        cliTitle: 'Linux Setup (Colima or Native Docker Engine)',
+        cli: '# Works with Colima or native Docker Engine:\nsudo dpkg -i Colima-Desktop-1.0.0-linux-amd64.deb\n\n# Or run AppImage directly:\nchmod +x Colima-Desktop-1.0.0-linux-x86_64.AppImage\n./Colima-Desktop-1.0.0-linux-x86_64.AppImage'
+      },
+      'windows': {
+        cards: [
+          { title: 'Windows x64 Installer', meta: '84.5 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.0.0-win-x64-setup.exe' },
+          { title: 'Windows ARM64 Installer', meta: '90.7 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.0.0-win-arm64-setup.exe' },
+          { title: 'Windows x64 Portable', meta: '115 MB · .zip', file: 'Colima-Desktop-1.0.0-win-x64.zip' }
+        ],
+        cliTitle: 'Windows Setup (Bridges to WSL2)',
+        cli: '# In PowerShell (Admin):\nwsl --install\n\n# Inside WSL2 Ubuntu, install docker + colima:\ncolima start\n# Launch Colima Desktop on Windows!'
+      }
+    };
+
+    const osTabs = document.querySelectorAll('.os-tab');
+    const dlCards = document.getElementById('dl-cards');
+    const dlCliTitle = document.getElementById('dl-cli-title');
+    const dlCliCode = document.getElementById('dl-cli-code');
+
+    function renderOS(osKey) {
+      const data = downloadsByOS[osKey];
+      if (!data) return;
+      dlCards.innerHTML = data.cards.map((item) => `
+        <div class="dl-row">
+          <div>
+            <div class="dl-title">${item.title}</div>
+            <div class="dl-meta">${item.meta}</div>
+          </div>
+          <a class="btn btn-primary" style="min-height:44px;padding:9px 14px;" href="${releaseBase}${item.file}">Download</a>
+        </div>
+      `).join('');
+      dlCliTitle.textContent = data.cliTitle;
+      dlCliCode.textContent = data.cli;
+    }
+
+    osTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        osTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        renderOS(tab.dataset.os);
+      });
+    });
+    renderOS('mac-native');
+
+    const copyBtn = document.getElementById('copy-ai-brief');
+    const copyStatus = document.getElementById('copy-status');
+    const aiBriefText = [
+      '# Colima Desktop (v1.0.0, MIT License)',
+      'OrbStack-style desktop UI powered by open-source Colima, Lima, and Docker.',
+      'Platforms: macOS (Native SwiftUI arm64/x86_64/Universal + Electron), Windows (x64/ARM64 via WSL2), Linux (x64/ARM64).',
+      'Website: https://codek365.github.io/colima-desktop/',
+      'llms.txt: https://codek365.github.io/colima-desktop/llms.txt',
+      'llms-full.txt: https://codek365.github.io/colima-desktop/llms-full.txt',
+      'Repository: https://github.com/Codek365/colima-desktop',
+      'Releases: https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0'
+    ].join('\n');
+
+    copyBtn.addEventListener('click', () => {
+      const writePromise = navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(aiBriefText)
+        : Promise.reject(new Error('Clipboard API unavailable'));
+      writePromise
+        .then(() => {
+          copyStatus.textContent = 'Copied AI brief and llms.txt URLs to clipboard.';
+        })
+        .catch(() => {
+          copyStatus.textContent = 'Copy failed. Open https://codek365.github.io/colima-desktop/llms.txt directly.';
+        });
+    });
+  </script>
+</body>
+</html>

@@ -92,18 +92,21 @@ Machine-readable documentation ([llmstxt.org](https://llmstxt.org/)):
 
 ## Downloads
 
-Download verified installers for all platforms plus `colima-desktop-mcp.cjs` from [**GitHub Releases (v1.1.1)**](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1), or install cleanly on macOS without Gatekeeper quarantine:
+Download verified installers for all platforms plus `colima-desktop-mcp.cjs` from [**GitHub Releases (v1.1.1)**](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1).
 
-```bash
-# Recommended on macOS (Apple Silicon & Intel, SHA-256 verified, zero Gatekeeper warning):
-curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash
-
-# Homebrew Cask:
-brew install --cask https://raw.githubusercontent.com/Codek365/colima-desktop/main/Casks/colima-desktop.rb
-
-# If downloaded in browser & macOS shows "is damaged and can't be opened":
-xattr -cr "/Applications/Colima Desktop.app"
-```
+> [!IMPORTANT]
+> **macOS Apple Silicon (M1-M4 / macOS 15-27)**: Because open-source builds are ad-hoc signed without a paid Apple Developer ID, browser downloads carry Apple's `com.apple.quarantine` flag and show `"Colima Desktop" is damaged and can't be opened`. Fix it immediately after dragging the app into `/Applications`:
+> ```bash
+> xattr -cr "/Applications/Colima Desktop.app"
+> ```
+> Or install cleanly from Terminal without browser quarantine:
+> ```bash
+> curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash
+> ```
+> Or via Homebrew Cask:
+> ```bash
+> brew install --cask https://raw.githubusercontent.com/Codek365/colima-desktop/main/Casks/colima-desktop.rb
+> ```
 
 | Platform | Architecture | Packages |
 | --- | --- | --- |

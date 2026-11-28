@@ -503,6 +503,51 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
+    .gatekeeper-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(19, 25, 39, 0.96));
+    }
+    .gatekeeper-copy {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+    .gatekeeper-copy strong {
+      display: block;
+      font-size: 14.5px;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+    .gatekeeper-copy p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .gatekeeper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .gatekeeper-cmd {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-code);
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      overflow-wrap: anywhere;
+    }
 
     /* Feature Showcase Rows */
     .chapters {
@@ -765,6 +810,17 @@
           <button class="os-tab" role="tab" aria-selected="false" data-os="windows">Windows (WSL2)</button>
         </div>
 
+        <div class="gatekeeper-box" id="mac-gatekeeper-box">
+          <div class="gatekeeper-copy">
+            <strong>macOS Apple Silicon (macOS 15-27): Fix "Colima Desktop is damaged and can't be opened"</strong>
+            <p>Browser downloads add Apple's quarantine flag to unsigned open-source builds. Drag the app to /Applications, then run once in Terminal:</p>
+          </div>
+          <div class="gatekeeper-actions">
+            <code class="gatekeeper-cmd">xattr -cr "/Applications/Colima Desktop.app"</code>
+            <button type="button" class="btn btn-primary" id="copy-xattr-btn">Copy Fix Command</button>
+          </div>
+        </div>
+
         <div class="dl-panel" id="dl-panel">
           <div class="dl-cards" id="dl-cards"></div>
           <div>
@@ -977,8 +1033,8 @@
           { title: 'Apple Silicon (arm64)', meta: '2.9 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.1-macos-arm64.dmg' },
           { title: 'Intel (x86_64)', meta: '3.0 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.1-macos-x86_64.dmg' }
         ],
-        cliTitle: 'macOS Quick Install (Zero-Quarantine + Homebrew)',
-        cli: '# Recommended on Apple Silicon (verifies SHA-256 & avoids browser Gatekeeper):\ncurl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash\n\n# Or if downloaded via browser & macOS reports "is damaged":\nxattr -cr "/Applications/Colima Desktop.app"\n\n# Prerequisites & MCP:\nbrew install colima docker && colima start\nclaude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop'
+        cliTitle: 'macOS Apple Silicon Fix + Quick Install',
+        cli: '# If macOS reports "Colima Desktop is damaged and can\'t be opened":\nxattr -cr "/Applications/Colima Desktop.app"\n\n# Or install via Terminal without browser quarantine (SHA-256 verified):\ncurl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash\n\n# Prerequisites & MCP:\nbrew install colima docker && colima start\nclaude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop'
       },
       'mac-cross': {
         cards: [
@@ -986,8 +1042,8 @@
           { title: 'Intel (x64)', meta: '107 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.1.1-mac-x64.dmg' },
           { title: 'Apple Silicon Archive', meta: '99 MB · .zip', file: 'Colima-Desktop-1.1.1-mac-arm64.zip' }
         ],
-        cliTitle: 'macOS Cross-Platform Notes (Apple Silicon)',
-        cli: 'brew install colima docker && colima start\n\n# Unnotarized open-source build: if downloaded via browser, run once:\nxattr -cr "/Applications/Colima Desktop.app"'
+        cliTitle: 'macOS Cross-Platform Fix (Apple Silicon)',
+        cli: '# If macOS reports "Colima Desktop is damaged and can\'t be opened":\nxattr -cr "/Applications/Colima Desktop.app"\n\n# Runtime prerequisites:\nbrew install colima docker && colima start'
       },
       'linux': {
         cards: [
@@ -1014,10 +1070,14 @@
     const dlCards = document.getElementById('dl-cards');
     const dlCliTitle = document.getElementById('dl-cli-title');
     const dlCliCode = document.getElementById('dl-cli-code');
+    const macGatekeeperBox = document.getElementById('mac-gatekeeper-box');
 
     function renderOS(osKey) {
       const data = downloadsByOS[osKey];
       if (!data) return;
+      if (macGatekeeperBox) {
+        macGatekeeperBox.style.display = (osKey === 'mac-native' || osKey === 'mac-cross') ? 'flex' : 'none';
+      }
       dlCards.innerHTML = data.cards.map((item) => `
         <div class="dl-row">
           <div>
@@ -1042,6 +1102,7 @@
 
     const copyBtn = document.getElementById('copy-ai-brief');
     const copyMcpBtn = document.getElementById('copy-mcp-config');
+    const copyXattrBtn = document.getElementById('copy-xattr-btn');
     const copyStatus = document.getElementById('copy-status');
     const mcpConfigJson = JSON.stringify({
       mcpServers: {
@@ -1093,6 +1154,22 @@
         'Copy failed. Open https://codek365.github.io/colima-desktop/llms.txt directly.'
       );
     });
+
+    if (copyXattrBtn) {
+      const xattrCmd = 'xattr -cr "/Applications/Colima Desktop.app"';
+      copyXattrBtn.addEventListener('click', () => {
+        const prev = copyXattrBtn.textContent;
+        const done = () => {
+          copyXattrBtn.textContent = 'Copied!';
+          setTimeout(() => { copyXattrBtn.textContent = prev; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(xattrCmd).then(done).catch(() => {
+            copyXattrBtn.textContent = 'Copy manually';
+          });
+        }
+      });
+    }
   </script>
 </body>
 </html>

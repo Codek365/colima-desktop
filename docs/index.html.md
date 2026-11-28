@@ -41,6 +41,7 @@ claude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop
 
 ## Downloads (v1.1.1)
 
+- macOS Apple Silicon Fix (`"Colima Desktop" is damaged and can't be opened` from browser quarantine): `xattr -cr "/Applications/Colima Desktop.app"`
 - macOS One-Line Installer (SHA-256 verified, zero Gatekeeper quarantine): `curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash`
 - Release Page: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1
 - Source Repository: https://github.com/Codek365/colima-desktop

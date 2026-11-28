@@ -199,4 +199,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          body: |
+            ### macOS Apple Silicon (M1-M4 / macOS 15-27) First-Launch Fix
+
+            If you downloaded a `.dmg` or `.zip` via browser and macOS reports **`"Colima Desktop" is damaged and can't be opened`** (caused by browser `com.apple.quarantine` on ad-hoc signed open-source apps), drag `Colima Desktop.app` into `/Applications` and run once in Terminal:
+
+            ```bash
+            xattr -cr "/Applications/Colima Desktop.app"
+            ```
+
+            Or install cleanly via Terminal with SHA-256 verification and zero quarantine:
+
+            ```bash
+            curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash
+            ```
           files: release-assets/*

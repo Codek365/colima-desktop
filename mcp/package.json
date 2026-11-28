@@ -1,0 +1,21 @@
+{
+  "name": "colima-desktop-mcp-workspace",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Build and test workspace for the colima-desktop-mcp server and CLI.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && node ./build.mjs",
+    "test": "npm run build && node --test tests/mcp.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}

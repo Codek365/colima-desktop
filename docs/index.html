@@ -661,8 +661,8 @@
             Manage Compose stacks, streaming logs, interactive shells, image layers, and Colima VMs without proprietary runtime lock-in.
           </p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#downloads">Download v1.0.0</a>
-            <a class="btn btn-secondary" href="https://github.com/Codek365/colima-desktop">Star on GitHub</a>
+            <a class="btn btn-primary" href="#downloads">Download v1.1.0</a>
+            <a class="btn btn-secondary" href="#ai-agents">Connect AI Agent (MCP)</a>
           </div>
         </div>
 
@@ -692,41 +692,55 @@
 
         <div class="ax-grid">
           <div class="panel">
-            <h3>Give any AI assistant instant context</h3>
+            <h3>Zero-config MCP Server &amp; Agent CLI</h3>
             <p>
-              Copy the structured Markdown brief or open the project directly in your preferred AI workspace to evaluate Colima Desktop as a Docker Desktop or OrbStack alternative.
+              Give Claude Code, Cursor, Windsurf, or Claude Desktop direct read-and-diagnose access to Colima VMs, Compose stacks, published ports, and redacted logs over stdio.
             </p>
+            <pre class="code-box" style="margin-bottom:14px;">claude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop</pre>
             <div class="ax-actions">
-              <button type="button" class="btn btn-primary" id="copy-ai-brief">Copy Brief for AI</button>
+              <button type="button" class="btn btn-primary" id="copy-mcp-config">Copy MCP JSON Config</button>
+              <button type="button" class="btn btn-secondary" id="copy-ai-brief">Copy Brief for AI</button>
               <a class="btn btn-secondary" href="index.html.md">View as Markdown</a>
             </div>
             <div id="copy-status" class="status-note" aria-live="polite"></div>
             <div class="ai-links" aria-label="Open in AI assistants">
-              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/?q=Summarize+Colima+Desktop+features,+supported+platforms,+and+installation+from+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt">Ask ChatGPT</a>
-              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://claude.ai/new?q=Read+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt+and+summarize+how+Colima+Desktop+compares+to+Docker+Desktop+and+OrbStack">Ask Claude</a>
-              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://www.perplexity.ai/search?q=Colima+Desktop+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt">Ask Perplexity</a>
+              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/?q=Summarize+Colima+Desktop+features,+MCP+tools,+and+installation+from+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt">Ask ChatGPT</a>
+              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://claude.ai/new?q=Read+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt+and+help+me+set+up+Colima+Desktop+with+MCP">Ask Claude</a>
+              <a class="ai-chip" target="_blank" rel="noopener noreferrer" href="https://www.perplexity.ai/search?q=Colima+Desktop+MCP+https%3A%2F%2Fcodek365.github.io%2Fcolima-desktop%2Fllms.txt">Ask Perplexity</a>
             </div>
           </div>
 
           <div class="panel">
-            <h3>Machine-readable endpoints</h3>
-            <p>Follows the llmstxt.org specification with static Markdown twins and open crawler rules.</p>
+            <h3>6 Guarded MCP Tools &amp; Machine Docs</h3>
+            <p>Runs locally on Node 20+ with server-side secret redaction, no container shell execution, and confirmation-gated pruning.</p>
             <ul class="surface-list">
               <li class="surface-item">
-                <code><a href="llms.txt">/llms.txt</a></code>
-                <span>Curated index for LLM tools</span>
+                <code>colima_diagnose_runtime</code>
+                <span>VM, context &amp; socket health</span>
               </li>
               <li class="surface-item">
-                <code><a href="llms-full.txt">/llms-full.txt</a></code>
-                <span>Complete inline documentation</span>
+                <code>colima_list_stacks_and_ports</code>
+                <span>Stacks &amp; localhost URLs</span>
               </li>
               <li class="surface-item">
-                <code><a href="install.md">/install.md</a></code>
-                <span>CLI prerequisites &amp; checksums</span>
+                <code>colima_diagnose_container</code>
+                <span>State, OOM &amp; redacted env</span>
               </li>
               <li class="surface-item">
-                <code><a href="architecture.md">/architecture.md</a></code>
-                <span>SwiftUI &amp; Electron architecture</span>
+                <code>colima_tail_logs</code>
+                <span>Redacted container/VM logs</span>
+              </li>
+              <li class="surface-item">
+                <code>colima_manage_lifecycle</code>
+                <span>Safe VM &amp; container control</span>
+              </li>
+              <li class="surface-item">
+                <code>colima_prune_unused</code>
+                <span>Confirmation-gated cleanup</span>
+              </li>
+              <li class="surface-item">
+                <code><a href="llms.txt">/llms.txt</a> · <a href="llms-full.txt">/llms-full.txt</a></code>
+                <span>Markdown specs &amp; <a href="install.md">/install.md</a></span>
               </li>
             </ul>
           </div>
@@ -740,7 +754,7 @@
         <div class="section-head">
           <h2>Native speed on macOS. Full coverage on Windows and Linux.</h2>
           <p class="section-desc">
-            Pick your platform to download verified v1.0.0 binaries from GitHub Releases or run the CLI prerequisites.
+            Pick your platform to download verified v1.1.0 binaries from GitHub Releases or run the CLI prerequisites.
           </p>
         </div>
 
@@ -934,7 +948,7 @@
       <div>Colima Desktop · MIT License · Built on open-source Colima, Lima, and Docker.</div>
       <div class="footer-links">
         <a href="https://github.com/Codek365/colima-desktop">Repository</a>
-        <a href="https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0">Releases</a>
+        <a href="https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0">Releases</a>
         <a href="llms.txt">llms.txt</a>
         <a href="llms-full.txt">llms-full.txt</a>
         <a href="install.md">Install Docs</a>
@@ -955,41 +969,41 @@
       });
     });
 
-    const releaseBase = 'https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/';
+    const releaseBase = 'https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/';
     const downloadsByOS = {
       'mac-native': {
         cards: [
-          { title: 'Universal (Apple Silicon + Intel)', meta: '4.2 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.0.0-macos-universal.dmg' },
-          { title: 'Apple Silicon (arm64)', meta: '2.9 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.0.0-macos-arm64.dmg' },
-          { title: 'Intel (x86_64)', meta: '3.0 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.0.0-macos-x86_64.dmg' }
+          { title: 'Universal (Apple Silicon + Intel)', meta: '4.2 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.0-macos-universal.dmg' },
+          { title: 'Apple Silicon (arm64)', meta: '2.9 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.0-macos-arm64.dmg' },
+          { title: 'Intel (x86_64)', meta: '3.0 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.0-macos-x86_64.dmg' }
         ],
         cliTitle: 'macOS Quick Start (Homebrew + Colima)',
-        cli: 'brew install colima docker\ncolima start\n\n# Verify checksum after download:\ncurl -fsSLO ' + releaseBase + 'SHA256SUMS.txt\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing'
+        cli: 'brew install colima docker\ncolima start\n\n# Connect AI Agent (MCP stdio, Node 20+):\nclaude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop\n\n# Verify checksum after download:\ncurl -fsSLO ' + releaseBase + 'SHA256SUMS.txt\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing'
       },
       'mac-cross': {
         cards: [
-          { title: 'Apple Silicon (arm64)', meta: '102 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.0.0-mac-arm64.dmg' },
-          { title: 'Intel (x64)', meta: '107 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.0.0-mac-x64.dmg' },
-          { title: 'Apple Silicon Archive', meta: '99 MB · .zip', file: 'Colima-Desktop-1.0.0-mac-arm64.zip' }
+          { title: 'Apple Silicon (arm64)', meta: '102 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.1.0-mac-arm64.dmg' },
+          { title: 'Intel (x64)', meta: '107 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.1.0-mac-x64.dmg' },
+          { title: 'Apple Silicon Archive', meta: '99 MB · .zip', file: 'Colima-Desktop-1.1.0-mac-arm64.zip' }
         ],
         cliTitle: 'macOS Cross-Platform Notes',
         cli: 'brew install colima docker\ncolima start\n# Uses ~/.colima/default/docker.sock automatically'
       },
       'linux': {
         cards: [
-          { title: 'Linux x86_64 AppImage', meta: '112 MB · Portable binary', file: 'Colima-Desktop-1.0.0-linux-x86_64.AppImage' },
-          { title: 'Debian / Ubuntu amd64', meta: '77 MB · .deb package', file: 'Colima-Desktop-1.0.0-linux-amd64.deb' },
-          { title: 'Linux ARM64 AppImage', meta: '113 MB · Portable binary', file: 'Colima-Desktop-1.0.0-linux-arm64.AppImage' },
-          { title: 'Debian / Ubuntu ARM64', meta: '76 MB · .deb package', file: 'Colima-Desktop-1.0.0-linux-arm64.deb' }
+          { title: 'Linux x86_64 AppImage', meta: '112 MB · Portable binary', file: 'Colima-Desktop-1.1.0-linux-x86_64.AppImage' },
+          { title: 'Debian / Ubuntu amd64', meta: '77 MB · .deb package', file: 'Colima-Desktop-1.1.0-linux-amd64.deb' },
+          { title: 'Linux ARM64 AppImage', meta: '113 MB · Portable binary', file: 'Colima-Desktop-1.1.0-linux-arm64.AppImage' },
+          { title: 'Debian / Ubuntu ARM64', meta: '76 MB · .deb package', file: 'Colima-Desktop-1.1.0-linux-arm64.deb' }
         ],
         cliTitle: 'Linux Setup (Colima or Native Docker Engine)',
-        cli: '# Works with Colima or native Docker Engine:\nsudo dpkg -i Colima-Desktop-1.0.0-linux-amd64.deb\n\n# Or run AppImage directly:\nchmod +x Colima-Desktop-1.0.0-linux-x86_64.AppImage\n./Colima-Desktop-1.0.0-linux-x86_64.AppImage'
+        cli: '# Works with Colima or native Docker Engine:\nsudo dpkg -i Colima-Desktop-1.1.0-linux-amd64.deb\n\n# Or run AppImage directly:\nchmod +x Colima-Desktop-1.1.0-linux-x86_64.AppImage\n./Colima-Desktop-1.1.0-linux-x86_64.AppImage'
       },
       'windows': {
         cards: [
-          { title: 'Windows x64 Installer', meta: '84.5 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.0.0-win-x64-setup.exe' },
-          { title: 'Windows ARM64 Installer', meta: '90.7 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.0.0-win-arm64-setup.exe' },
-          { title: 'Windows x64 Portable', meta: '115 MB · .zip', file: 'Colima-Desktop-1.0.0-win-x64.zip' }
+          { title: 'Windows x64 Installer', meta: '84.5 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.1.0-win-x64-setup.exe' },
+          { title: 'Windows ARM64 Installer', meta: '90.7 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.1.0-win-arm64-setup.exe' },
+          { title: 'Windows x64 Portable', meta: '115 MB · .zip', file: 'Colima-Desktop-1.1.0-win-x64.zip' }
         ],
         cliTitle: 'Windows Setup (Bridges to WSL2)',
         cli: '# In PowerShell (Admin):\nwsl --install\n\n# Inside WSL2 Ubuntu, install docker + colima:\ncolima start\n# Launch Colima Desktop on Windows!'
@@ -1027,29 +1041,56 @@
     renderOS('mac-native');
 
     const copyBtn = document.getElementById('copy-ai-brief');
+    const copyMcpBtn = document.getElementById('copy-mcp-config');
     const copyStatus = document.getElementById('copy-status');
+    const mcpConfigJson = JSON.stringify({
+      mcpServers: {
+        'colima-desktop': {
+          command: 'npx',
+          args: ['-y', 'github:Codek365/colima-desktop']
+        }
+      }
+    }, null, 2);
     const aiBriefText = [
-      '# Colima Desktop (v1.0.0, MIT License)',
-      'OrbStack-style desktop UI powered by open-source Colima, Lima, and Docker.',
+      '# Colima Desktop (v1.1.0, MIT License)',
+      'OrbStack-style desktop UI and MCP server powered by open-source Colima, Lima, and Docker.',
       'Platforms: macOS (Native SwiftUI arm64/x86_64/Universal + Electron), Windows (x64/ARM64 via WSL2), Linux (x64/ARM64).',
+      'MCP Server (stdio): npx -y github:Codek365/colima-desktop',
+      'Agent CLI Diagnostics: npx -y github:Codek365/colima-desktop diagnose --json',
       'Website: https://codek365.github.io/colima-desktop/',
       'llms.txt: https://codek365.github.io/colima-desktop/llms.txt',
       'llms-full.txt: https://codek365.github.io/colima-desktop/llms-full.txt',
       'Repository: https://github.com/Codek365/colima-desktop',
-      'Releases: https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0'
+      'Releases: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0'
     ].join('\n');
 
-    copyBtn.addEventListener('click', () => {
+    function writeClipboard(text, successMsg, fallbackMsg) {
       const writePromise = navigator.clipboard && navigator.clipboard.writeText
-        ? navigator.clipboard.writeText(aiBriefText)
+        ? navigator.clipboard.writeText(text)
         : Promise.reject(new Error('Clipboard API unavailable'));
       writePromise
         .then(() => {
-          copyStatus.textContent = 'Copied AI brief and llms.txt URLs to clipboard.';
+          copyStatus.textContent = successMsg;
         })
         .catch(() => {
-          copyStatus.textContent = 'Copy failed. Open https://codek365.github.io/colima-desktop/llms.txt directly.';
+          copyStatus.textContent = fallbackMsg;
         });
+    }
+
+    copyMcpBtn.addEventListener('click', () => {
+      writeClipboard(
+        mcpConfigJson,
+        'Copied mcpServers JSON configuration to clipboard.',
+        'Copy failed. Paste npx -y github:Codek365/colima-desktop manually.'
+      );
+    });
+
+    copyBtn.addEventListener('click', () => {
+      writeClipboard(
+        aiBriefText,
+        'Copied AI brief and llms.txt URLs to clipboard.',
+        'Copy failed. Open https://codek365.github.io/colima-desktop/llms.txt directly.'
+      );
     });
   </script>
 </body>

@@ -2,12 +2,12 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.1.0}"
 ARCH_MODE="${2:-all}"
 
 if [[ "$VERSION" == --* ]]; then
   ARCH_MODE="${VERSION#--arch=}"
-  VERSION="1.0.0"
+  VERSION="1.1.0"
 fi
 if [[ "$ARCH_MODE" == "--arch" ]]; then
   ARCH_MODE="${3:-all}"

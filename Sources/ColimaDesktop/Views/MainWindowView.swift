@@ -4,6 +4,7 @@ import SwiftUI
 struct MainWindowView: View {
     @Bindable var store: AppStore
     @AppStorage("orbAppearanceMode") private var appearanceModeRaw: String = OrbAppearanceMode.orbDark.rawValue
+    @State private var showingMCPSheet = false
 
     private var currentAppearanceMode: OrbAppearanceMode {
         OrbAppearanceMode(rawValue: appearanceModeRaw) ?? .orbDark
@@ -65,6 +66,13 @@ struct MainWindowView: View {
                     .clipShape(Capsule())
                 }
 
+                Button {
+                    showingMCPSheet = true
+                } label: {
+                    Label("AI MCP", systemImage: "sparkles")
+                }
+                .help("Connect AI coding agents via MCP")
+
                 Menu {
                     ForEach(OrbAppearanceMode.allCases) { mode in
                         Button {
@@ -121,6 +129,10 @@ struct MainWindowView: View {
         }
         .sheet(isPresented: $store.showingCleanUpSheet) {
             CleanUpSheet(store: store)
+                .preferredColorScheme(currentAppearanceMode.colorScheme)
+        }
+        .sheet(isPresented: $showingMCPSheet) {
+            MCPAgentSheet(store: store)
                 .preferredColorScheme(currentAppearanceMode.colorScheme)
         }
     }

@@ -141,6 +141,8 @@ export default function App() {
   const [runPorts, setRunPorts] = useState('');
   const [runEnv, setRunEnv] = useState('');
   const [machineModalConfig, setMachineModalConfig] = useState<ColimaMachineConfig | null>(null);
+  const [showMCPModal, setShowMCPModal] = useState(false);
+  const [mcpCopiedKey, setMcpCopiedKey] = useState<string | null>(null);
 
   const logBottomRef = useRef<HTMLDivElement>(null);
 
@@ -473,6 +475,14 @@ export default function App() {
               {opTitle}
             </span>
           )}
+          <button
+            onClick={() => setShowMCPModal(true)}
+            className="inline-flex items-center gap-1 rounded-md border border-indigo-500/35 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-semibold text-indigo-300 hover:bg-indigo-500/25"
+            title="Connect AI coding agents via MCP"
+          >
+            <Sparkles size={12} />
+            AI / MCP
+          </button>
           <button
             onClick={() => setDarkMode((d) => !d)}
             className="rounded-md border border-white/10 bg-white/5 p-1.5 text-slate-400 hover:text-white"
@@ -1806,6 +1816,94 @@ export default function App() {
                 className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white"
               >
                 Apply & Start
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Connect AI Agent (MCP) Modal */}
+      {showMCPModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className={`w-[580px] rounded-2xl border p-5 shadow-2xl ${cardSurface}`}>
+            <div className="mb-3 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <SquircleIcon gradient="from-indigo-500 to-purple-600" size={30} running customIcon={<Sparkles size={14} className="text-white" />} />
+                <div>
+                  <h3 className="text-sm font-semibold">Connect AI Agent (MCP)</h3>
+                  <p className="text-[11px] text-slate-400">Zero-config Model Context Protocol server over stdio + Agent CLI</p>
+                </div>
+              </div>
+              <button onClick={() => setShowMCPModal(false)} className="rounded p-1 hover:bg-white/10">
+                <X size={15} />
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              {[
+                {
+                  key: 'claude',
+                  label: 'Claude Code CLI',
+                  value: 'claude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop'
+                },
+                {
+                  key: 'json',
+                  label: 'Cursor / Claude Desktop / Windsurf (mcpServers JSON)',
+                  value: JSON.stringify(
+                    {
+                      mcpServers: {
+                        'colima-desktop': {
+                          command: 'npx',
+                          args: ['-y', 'github:Codek365/colima-desktop']
+                        }
+                      }
+                    },
+                    null,
+                    2
+                  )
+                },
+                {
+                  key: 'cli',
+                  label: 'Agent CLI Diagnostics',
+                  value: 'npx -y github:Codek365/colima-desktop diagnose --json'
+                }
+              ].map((entry) => (
+                <div key={entry.key} className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-400">{entry.label}</span>
+                    <button
+                      onClick={() => {
+                        void window.colimaAPI.copyText(entry.value);
+                        setMcpCopiedKey(entry.key);
+                        setTimeout(() => setMcpCopiedKey((curr) => (curr === entry.key ? null : curr)), 1500);
+                      }}
+                      className="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] font-medium hover:bg-white/10"
+                    >
+                      {mcpCopiedKey === entry.key ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
+                  <pre className="overflow-x-auto rounded-lg border border-white/10 bg-[#0A0D15] p-2.5 font-mono text-[11px] text-indigo-200">
+                    {entry.value}
+                  </pre>
+                </div>
+              ))}
+
+              <div className="rounded-lg border border-white/10 bg-[#0A0D15]/70 p-2.5 text-[11px] text-slate-300">
+                <div className="mb-1 font-semibold text-slate-200">6 Guarded Tools</div>
+                <div>
+                  <code>colima_diagnose_runtime</code>, <code>colima_list_stacks_and_ports</code>,{' '}
+                  <code>colima_diagnose_container</code>, <code>colima_tail_logs</code>,{' '}
+                  <code>colima_manage_lifecycle</code>, and confirmation-gated <code>colima_prune_unused</code>. Env secrets are automatically redacted.
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 flex justify-end">
+              <button
+                onClick={() => setShowMCPModal(false)}
+                className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500"
+              >
+                Done
               </button>
             </div>
           </div>

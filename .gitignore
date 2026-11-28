@@ -1,6 +1,6 @@
 .build/
-dist/
-release/
+/dist/
+/release/
 .swiftpm/
 *.xcuserdata
 .DS_Store
@@ -9,3 +9,5 @@ desktop/node_modules/
 desktop/dist/
 desktop/dist-electron/
 desktop/release/
+mcp/node_modules/
+mcp/dist/

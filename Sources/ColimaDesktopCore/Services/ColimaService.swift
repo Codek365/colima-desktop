@@ -8,7 +8,7 @@ public struct ColimaService: Sendable {
     }
 
     public func listProfiles() async throws -> [ColimaProfile] {
-        let result = try await CommandRunner.runChecked("colima", args: ["list", "--json"], timeout: 15)
+        let result = try await CommandRunner.runChecked("colima", args: ["list", "--json"], timeout: 25)
         let profiles = try NDJSONDecoder.decodeLines(ColimaProfile.self, from: result.stdout)
         return profiles.sorted { lhs, rhs in
             if lhs.name == "default" { return true }
@@ -19,7 +19,7 @@ public struct ColimaService: Sendable {
 
     public func status(profile: String) async throws -> ColimaStatusDetail {
         let args = ["status", "-p", profile, "--json"]
-        let result = try await CommandRunner.runChecked("colima", args: args, timeout: 15)
+        let result = try await CommandRunner.runChecked("colima", args: args, timeout: 25)
         let combined = result.stdout.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             ? result.stderr
             : result.stdout
@@ -34,7 +34,7 @@ public struct ColimaService: Sendable {
         let result = try await CommandRunner.run(
             "colima",
             args: ["ssh", "-p", profile, "--", "sh", "-c", probeScript],
-            timeout: 10
+            timeout: 25
         )
         guard result.isSuccess else { return nil }
         return StatsParser.parseVMStats(from: result.stdout)

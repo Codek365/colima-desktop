@@ -1,0 +1,30 @@
+{
+  "name": "colima-desktop-mcp",
+  "version": "1.1.0",
+  "description": "Zero-config MCP server and CLI diagnostics bridge for Colima Desktop (macOS, Windows WSL2, Linux).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Codek365/colima-desktop.git"
+  },
+  "homepage": "https://codek365.github.io/colima-desktop/",
+  "bin": {
+    "colima-desktop-mcp": "./mcp/bin/colima-desktop-mcp.cjs"
+  },
+  "files": [
+    "mcp/bin/colima-desktop-mcp.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "colima",
+    "docker",
+    "mcp",
+    "model-context-protocol",
+    "containers",
+    "orbstack"
+  ]
+}

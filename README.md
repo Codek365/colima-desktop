@@ -2,10 +2,10 @@
 
 [![Website](https://img.shields.io/badge/Website-codek365.github.io-10B981?style=flat-square)](https://codek365.github.io/colima-desktop/)
 [![llms.txt](https://img.shields.io/badge/AI_Discovery-llms.txt-6366F1?style=flat-square)](https://codek365.github.io/colima-desktop/llms.txt)
-[![Release](https://img.shields.io/github/v/release/Codek365/colima-desktop?style=flat-square&color=06B6D4)](https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/github/v/release/Codek365/colima-desktop?style=flat-square&color=06B6D4)](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-**An OrbStack-style desktop UI powered by open-source Colima, Lima, and Docker** across **macOS (Apple Silicon `arm64`, Intel `x86_64`, Universal)**, **Windows (`x64`, `arm64` via WSL2)**, and **Linux (`x64`, `arm64`)**.
+**An OrbStack-style desktop UI and MCP server powered by open-source Colima, Lima, and Docker** across **macOS (Apple Silicon `arm64`, Intel `x86_64`, Universal)**, **Windows (`x64`, `arm64` via WSL2)**, and **Linux (`x64`, `arm64`)**.
 
 ![Colima Desktop Containers and Live Logs](docs/assets/showcase-containers.png)
 
@@ -56,9 +56,34 @@
 | **Platforms** | **macOS, Windows (WSL2), Linux** | macOS, Windows, Linux | macOS only |
 | **macOS Native DMG Size** | **~2.9 MB (arm64) / 4.2 MB (Universal)** | 500+ MB | ~35 MB |
 
-## AI Agent & LLM Discovery
+## AI Agent Integration (MCP) & LLM Discovery
 
-Colima Desktop publishes machine-readable documentation following [llmstxt.org](https://llmstxt.org/):
+Connect AI coding agents directly to Colima VM profiles, Compose stacks, published ports, and redacted logs over Model Context Protocol (`stdio`), or run diagnostics from your terminal (requires Node.js 20+):
+
+```bash
+# Claude Code one-line setup
+claude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop
+
+# Direct CLI runtime diagnostics
+npx -y github:Codek365/colima-desktop diagnose --json
+```
+
+Generic `mcpServers` JSON (Cursor, Windsurf, Claude Desktop):
+
+```json
+{
+  "mcpServers": {
+    "colima-desktop": {
+      "command": "npx",
+      "args": ["-y", "github:Codek365/colima-desktop"]
+    }
+  }
+}
+```
+
+Tools exposed (`colima_diagnose_runtime`, `colima_list_stacks_and_ports`, `colima_diagnose_container`, `colima_tail_logs`, `colima_manage_lifecycle`, `colima_prune_unused`) include automatic server-side secret redaction, no container shell execution tool, and confirmation-gated pruning.
+
+Machine-readable documentation ([llmstxt.org](https://llmstxt.org/)):
 
 - Showcase Website: https://codek365.github.io/colima-desktop/
 - `llms.txt`: https://codek365.github.io/colima-desktop/llms.txt (also in repo at [`llms.txt`](llms.txt))
@@ -67,7 +92,7 @@ Colima Desktop publishes machine-readable documentation following [llmstxt.org](
 
 ## Downloads
 
-Download verified installers for all platforms from [**GitHub Releases (v1.0.0)**](https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0):
+Download verified installers for all platforms plus `colima-desktop-mcp.cjs` from [**GitHub Releases (v1.1.0)**](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0):
 
 | Platform | Architecture | Packages |
 | --- | --- | --- |
@@ -81,7 +106,7 @@ Download verified installers for all platforms from [**GitHub Releases (v1.0.0)*
 ### macOS Native SwiftUI (`Sources/`)
 ```bash
 swift build && swift run ColimaDesktopCheck --live
-./scripts/build-macos-release.sh 1.0.0
+./scripts/build-macos-release.sh 1.1.0
 make install
 ```
 
@@ -91,6 +116,13 @@ cd desktop
 npm install
 npm test
 npm run build
+```
+
+### MCP Server (`mcp/`)
+```bash
+cd mcp
+npm install
+npm test
 ```
 
 ## Contributing & Community

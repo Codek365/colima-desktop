@@ -1,15 +1,16 @@
 # Colima Desktop
 
 Source: https://codek365.github.io/colima-desktop/
-Last-Updated: 2026-11-27
+Last-Updated: 2026-11-28
 
-Colima Desktop is a fast, MIT-licensed desktop GUI inspired by OrbStack and powered by open-source Colima, Lima, and Docker. It ships as both a lightweight native macOS SwiftUI app (Apple Silicon arm64, Intel x86_64, Universal) and a cross-platform Electron + React edition for Windows (x64, ARM64 via WSL2), macOS, and Linux (x64, ARM64).
+Colima Desktop is a fast, MIT-licensed desktop GUI and MCP server inspired by OrbStack and powered by open-source Colima, Lima, and Docker. It ships as a lightweight native macOS SwiftUI app (Apple Silicon arm64, Intel x86_64, Universal), a cross-platform Electron + React edition for Windows (x64, ARM64 via WSL2), macOS, and Linux (x64, ARM64), and a zero-config MCP stdio server + Agent CLI.
 
 ## Why Colima Desktop
 
 - **100% Open Source (MIT)**: Free for personal, team, and commercial engineering environments without proprietary license restrictions.
 - **Colima + Lima + Docker Core**: Preserves standard CLI workflows (`colima`, `docker`, `docker compose`) and reads directly from `~/.colima/<profile>/docker.sock`.
 - **OrbStack-Style Ergonomics**: Compose stack grouping, workload-aware icons, clickable localhost port pills, live streaming logs, embedded PTY shells, resource sparklines, and container filesystem browsing.
+- **AI-Native MCP Integration**: Connect Claude Code, Cursor, Windsurf, or Claude Desktop via `npx -y github:Codek365/colima-desktop` with redacted diagnostics and safe lifecycle controls.
 - **Small Footprint on macOS**: The native SwiftUI build weighs ~3.0 MB (arm64 DMG) and ~4.2 MB (Universal DMG).
 
 ## Core Capabilities
@@ -18,7 +19,13 @@ Colima Desktop is a fast, MIT-licensed desktop GUI inspired by OrbStack and powe
 2. **Live Logs, Terminal & Telemetry**: Streams `docker logs -f` with search and ANSI color parsing, launches interactive shells (`forkpty` on macOS Native, `@xterm/xterm` cross-platform), and charts live CPU/Memory sparklines.
 3. **Container Filesystem & Inspect**: Browse container directories, preview text configs, copy `.env` values with secret masking, and export files with `docker cp`.
 4. **Images, Volumes & Networks**: Pull images with progress streaming, inspect Dockerfile layer history, launch new containers, trace volume mounts, inspect IPAM subnets, and prune unused data.
-5. **Colima VM Machines**: Create and configure profiles (CPU, RAM, Disk, Kubernetes k3s), open interactive `colima ssh`, and edit `colima.yaml` directly.
+5. **Colima VM Machines & AI MCP Onboarding**: Create and configure profiles (CPU, RAM, Disk, Kubernetes k3s), edit `colima.yaml`, and copy one-click MCP server configs.
+
+## Connect AI Coding Agents (MCP)
+
+```bash
+claude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop
+```
 
 ## Comparison Summary
 
@@ -27,34 +34,35 @@ Colima Desktop is a fast, MIT-licensed desktop GUI inspired by OrbStack and powe
 | License | MIT (Open Source) | Proprietary (Paid for commercial) | Proprietary (Paid for commercial) |
 | Core Engine | Colima + Lima + Docker CLI | Docker VM | Custom macOS VM |
 | Platforms | macOS, Windows (WSL2), Linux | macOS, Windows, Linux | macOS only |
-| Native macOS DMG Size | ~3.0 MB (arm64) | 500+ MB | ~35 MB |
+| Native macOS DMG Size | ~2.9 MB (arm64) | 500+ MB | ~35 MB |
 | Compose Stack Grouping | Yes | Yes | Yes |
 | Built-in PTY Terminal & File Browser | Yes | Yes | Yes |
+| Built-in MCP Server (stdio) | Yes | Partial | No |
 
-## Downloads (v1.0.0)
+## Downloads (v1.1.0)
 
-- Release Page: https://github.com/Codek365/colima-desktop/releases/tag/v1.0.0
+- Release Page: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0
 - Source Repository: https://github.com/Codek365/colima-desktop
-- Checksums: https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/SHA256SUMS.txt
+- Checksums: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/SHA256SUMS.txt
 
 ### macOS Native SwiftUI
-- Universal (Apple Silicon + Intel): https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-Native-1.0.0-macos-universal.dmg
-- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-Native-1.0.0-macos-arm64.dmg
-- Intel (x86_64): https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-Native-1.0.0-macos-x86_64.dmg
+- Universal (Apple Silicon + Intel): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-Native-1.1.0-macos-universal.dmg
+- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-Native-1.1.0-macos-arm64.dmg
+- Intel (x86_64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-Native-1.1.0-macos-x86_64.dmg
 
 ### macOS Cross-Platform
-- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-mac-arm64.dmg
-- Intel (x64): https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-mac-x64.dmg
+- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-mac-arm64.dmg
+- Intel (x64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-mac-x64.dmg
 
 ### Windows
-- x64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-win-x64-setup.exe
-- ARM64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-win-arm64-setup.exe
+- x64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-win-x64-setup.exe
+- ARM64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-win-arm64-setup.exe
 
 ### Linux
-- x86_64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-linux-x86_64.AppImage
-- amd64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-linux-amd64.deb
-- ARM64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-linux-arm64.AppImage
-- ARM64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.0.0/Colima-Desktop-1.0.0-linux-arm64.deb
+- x86_64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-x86_64.AppImage
+- amd64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-amd64.deb
+- ARM64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-arm64.AppImage
+- ARM64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-arm64.deb
 
 ## Community & Support
 

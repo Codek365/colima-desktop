@@ -661,7 +661,7 @@
             Manage Compose stacks, streaming logs, interactive shells, image layers, and Colima VMs without proprietary runtime lock-in.
           </p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#downloads">Download v1.1.0</a>
+            <a class="btn btn-primary" href="#downloads">Download v1.1.1</a>
             <a class="btn btn-secondary" href="#ai-agents">Connect AI Agent (MCP)</a>
           </div>
         </div>
@@ -754,7 +754,7 @@
         <div class="section-head">
           <h2>Native speed on macOS. Full coverage on Windows and Linux.</h2>
           <p class="section-desc">
-            Pick your platform to download verified v1.1.0 binaries from GitHub Releases or run the CLI prerequisites.
+            Pick your platform to download verified v1.1.1 binaries from GitHub Releases or run the zero-quarantine macOS installer.
           </p>
         </div>
 
@@ -948,7 +948,7 @@
       <div>Colima Desktop · MIT License · Built on open-source Colima, Lima, and Docker.</div>
       <div class="footer-links">
         <a href="https://github.com/Codek365/colima-desktop">Repository</a>
-        <a href="https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0">Releases</a>
+        <a href="https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1">Releases</a>
         <a href="llms.txt">llms.txt</a>
         <a href="llms-full.txt">llms-full.txt</a>
         <a href="install.md">Install Docs</a>
@@ -969,41 +969,41 @@
       });
     });
 
-    const releaseBase = 'https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/';
+    const releaseBase = 'https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/';
     const downloadsByOS = {
       'mac-native': {
         cards: [
-          { title: 'Universal (Apple Silicon + Intel)', meta: '4.2 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.0-macos-universal.dmg' },
-          { title: 'Apple Silicon (arm64)', meta: '2.9 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.0-macos-arm64.dmg' },
-          { title: 'Intel (x86_64)', meta: '3.0 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.0-macos-x86_64.dmg' }
+          { title: 'Universal (Apple Silicon + Intel)', meta: '4.2 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.1-macos-universal.dmg' },
+          { title: 'Apple Silicon (arm64)', meta: '2.9 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.1-macos-arm64.dmg' },
+          { title: 'Intel (x86_64)', meta: '3.0 MB · .dmg (SwiftUI Native)', file: 'Colima-Desktop-Native-1.1.1-macos-x86_64.dmg' }
         ],
-        cliTitle: 'macOS Quick Start (Homebrew + Colima)',
-        cli: 'brew install colima docker\ncolima start\n\n# Connect AI Agent (MCP stdio, Node 20+):\nclaude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop\n\n# Verify checksum after download:\ncurl -fsSLO ' + releaseBase + 'SHA256SUMS.txt\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing'
+        cliTitle: 'macOS Quick Install (Zero-Quarantine + Homebrew)',
+        cli: '# Recommended on Apple Silicon (verifies SHA-256 & avoids browser Gatekeeper):\ncurl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash\n\n# Or if downloaded via browser & macOS reports "is damaged":\nxattr -cr "/Applications/Colima Desktop.app"\n\n# Prerequisites & MCP:\nbrew install colima docker && colima start\nclaude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop'
       },
       'mac-cross': {
         cards: [
-          { title: 'Apple Silicon (arm64)', meta: '102 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.1.0-mac-arm64.dmg' },
-          { title: 'Intel (x64)', meta: '107 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.1.0-mac-x64.dmg' },
-          { title: 'Apple Silicon Archive', meta: '99 MB · .zip', file: 'Colima-Desktop-1.1.0-mac-arm64.zip' }
+          { title: 'Apple Silicon (arm64)', meta: '102 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.1.1-mac-arm64.dmg' },
+          { title: 'Intel (x64)', meta: '107 MB · .dmg (Electron + React)', file: 'Colima-Desktop-1.1.1-mac-x64.dmg' },
+          { title: 'Apple Silicon Archive', meta: '99 MB · .zip', file: 'Colima-Desktop-1.1.1-mac-arm64.zip' }
         ],
-        cliTitle: 'macOS Cross-Platform Notes',
-        cli: 'brew install colima docker\ncolima start\n# Uses ~/.colima/default/docker.sock automatically'
+        cliTitle: 'macOS Cross-Platform Notes (Apple Silicon)',
+        cli: 'brew install colima docker && colima start\n\n# Unnotarized open-source build: if downloaded via browser, run once:\nxattr -cr "/Applications/Colima Desktop.app"'
       },
       'linux': {
         cards: [
-          { title: 'Linux x86_64 AppImage', meta: '112 MB · Portable binary', file: 'Colima-Desktop-1.1.0-linux-x86_64.AppImage' },
-          { title: 'Debian / Ubuntu amd64', meta: '77 MB · .deb package', file: 'Colima-Desktop-1.1.0-linux-amd64.deb' },
-          { title: 'Linux ARM64 AppImage', meta: '113 MB · Portable binary', file: 'Colima-Desktop-1.1.0-linux-arm64.AppImage' },
-          { title: 'Debian / Ubuntu ARM64', meta: '76 MB · .deb package', file: 'Colima-Desktop-1.1.0-linux-arm64.deb' }
+          { title: 'Linux x86_64 AppImage', meta: '112 MB · Portable binary', file: 'Colima-Desktop-1.1.1-linux-x86_64.AppImage' },
+          { title: 'Debian / Ubuntu amd64', meta: '77 MB · .deb package', file: 'Colima-Desktop-1.1.1-linux-amd64.deb' },
+          { title: 'Linux ARM64 AppImage', meta: '113 MB · Portable binary', file: 'Colima-Desktop-1.1.1-linux-arm64.AppImage' },
+          { title: 'Debian / Ubuntu ARM64', meta: '76 MB · .deb package', file: 'Colima-Desktop-1.1.1-linux-arm64.deb' }
         ],
         cliTitle: 'Linux Setup (Colima or Native Docker Engine)',
-        cli: '# Works with Colima or native Docker Engine:\nsudo dpkg -i Colima-Desktop-1.1.0-linux-amd64.deb\n\n# Or run AppImage directly:\nchmod +x Colima-Desktop-1.1.0-linux-x86_64.AppImage\n./Colima-Desktop-1.1.0-linux-x86_64.AppImage'
+        cli: '# Works with Colima or native Docker Engine:\nsudo dpkg -i Colima-Desktop-1.1.1-linux-amd64.deb\n\n# Or run AppImage directly:\nchmod +x Colima-Desktop-1.1.1-linux-x86_64.AppImage\n./Colima-Desktop-1.1.1-linux-x86_64.AppImage'
       },
       'windows': {
         cards: [
-          { title: 'Windows x64 Installer', meta: '84.5 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.1.0-win-x64-setup.exe' },
-          { title: 'Windows ARM64 Installer', meta: '90.7 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.1.0-win-arm64-setup.exe' },
-          { title: 'Windows x64 Portable', meta: '115 MB · .zip', file: 'Colima-Desktop-1.1.0-win-x64.zip' }
+          { title: 'Windows x64 Installer', meta: '84.5 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.1.1-win-x64-setup.exe' },
+          { title: 'Windows ARM64 Installer', meta: '90.7 MB · NSIS Setup .exe', file: 'Colima-Desktop-1.1.1-win-arm64-setup.exe' },
+          { title: 'Windows x64 Portable', meta: '115 MB · .zip', file: 'Colima-Desktop-1.1.1-win-x64.zip' }
         ],
         cliTitle: 'Windows Setup (Bridges to WSL2)',
         cli: '# In PowerShell (Admin):\nwsl --install\n\n# Inside WSL2 Ubuntu, install docker + colima:\ncolima start\n# Launch Colima Desktop on Windows!'
@@ -1052,16 +1052,17 @@
       }
     }, null, 2);
     const aiBriefText = [
-      '# Colima Desktop (v1.1.0, MIT License)',
+      '# Colima Desktop (v1.1.1, MIT License)',
       'OrbStack-style desktop UI and MCP server powered by open-source Colima, Lima, and Docker.',
       'Platforms: macOS (Native SwiftUI arm64/x86_64/Universal + Electron), Windows (x64/ARM64 via WSL2), Linux (x64/ARM64).',
+      'Zero-Quarantine macOS Install: curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash',
       'MCP Server (stdio): npx -y github:Codek365/colima-desktop',
       'Agent CLI Diagnostics: npx -y github:Codek365/colima-desktop diagnose --json',
       'Website: https://codek365.github.io/colima-desktop/',
       'llms.txt: https://codek365.github.io/colima-desktop/llms.txt',
       'llms-full.txt: https://codek365.github.io/colima-desktop/llms-full.txt',
       'Repository: https://github.com/Codek365/colima-desktop',
-      'Releases: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0'
+      'Releases: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1'
     ].join('\n');
 
     function writeClipboard(text, successMsg, fallbackMsg) {

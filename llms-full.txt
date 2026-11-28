@@ -4,7 +4,7 @@
 
 - Website: https://codek365.github.io/colima-desktop/
 - Repository: https://github.com/Codek365/colima-desktop
-- Releases: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0
+- Releases: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1
 - License: MIT
 
 ---
@@ -75,18 +75,21 @@ Source: https://codek365.github.io/colima-desktop/install.md
 ```bash
 brew install colima docker
 colima start
+
+# Zero-quarantine SHA-256 verified install:
+curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash
 ```
-Install either **Colima Desktop Native** (SwiftUI: Universal, Apple Silicon `arm64`, or Intel `x86_64` `.dmg`) or the Cross-Platform `.dmg`.
+Install either **Colima Desktop Native** (SwiftUI: Universal, Apple Silicon `arm64`, or Intel `x86_64` `.dmg`) or the Cross-Platform `.dmg`. If downloaded via browser on Apple Silicon, run `xattr -cr "/Applications/Colima Desktop.app"` once.
 
 ### Linux
 Supports `colima` CLI or falls back automatically to native Linux Docker Engine when `docker info` succeeds. Packages available: `.AppImage`, `.deb`, `.tar.gz` for `x86_64`/`amd64` and `arm64`.
 
 ### Windows (WSL2)
-Bridges `colima` and `docker` inside WSL2 via `wsl.exe`, with automatic fallback to Windows `docker.exe`. Installers available: `Colima-Desktop-1.1.0-win-x64-setup.exe`, `Colima-Desktop-1.1.0-win-arm64-setup.exe`, and portable `.zip` archives.
+Bridges `colima` and `docker` inside WSL2 via `wsl.exe`, with automatic fallback to Windows `docker.exe`. Installers available: `Colima-Desktop-1.1.1-win-x64-setup.exe`, `Colima-Desktop-1.1.1-win-arm64-setup.exe`, and portable `.zip` archives.
 
 ### Verify Checksums
 ```bash
-curl -fsSLO https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/SHA256SUMS.txt
+curl -fsSLO https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/SHA256SUMS.txt
 shasum -a 256 -c SHA256SUMS.txt --ignore-missing
 ```
 

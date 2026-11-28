@@ -22,7 +22,7 @@ import {
 } from "./engine.js";
 import { redactInlineSecrets } from "./redact.js";
 
-const VERSION = "1.1.0";
+const VERSION = "1.1.1";
 const CHARACTER_LIMIT = 25_000;
 
 function truncateText(text: string): string {

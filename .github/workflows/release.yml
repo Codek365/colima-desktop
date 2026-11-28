@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version label (defaults to tag or 1.1.0)'
+        description: 'Version label (defaults to tag or 1.1.1)'
         required: false
-        default: '1.1.0'
+        default: '1.1.1'
 
 permissions:
   contents: write
@@ -34,6 +34,12 @@ jobs:
         run: |
           chmod +x scripts/build-macos-release.sh
           ./scripts/build-macos-release.sh "${{ steps.ver.outputs.version }}" all
+      - name: Verify macOS Native arm64 DMG signature
+        run: |
+          MOUNT_DIR="$(mktemp -d)"
+          trap 'hdiutil detach "$MOUNT_DIR" -quiet 2>/dev/null || true; rm -rf "$MOUNT_DIR"' EXIT
+          hdiutil attach "dist/releases/Colima-Desktop-Native-${{ steps.ver.outputs.version }}-macos-arm64.dmg" -mountpoint "$MOUNT_DIR" -nobrowse -quiet
+          codesign --verify --deep --strict --verbose=2 "$MOUNT_DIR/Colima Desktop.app"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-native-releases
@@ -59,6 +65,14 @@ jobs:
           npm install
           npm test
           npm run dist:mac
+      - name: Verify Electron macOS arm64 DMG signature
+        working-directory: desktop
+        run: |
+          MOUNT_DIR="$(mktemp -d)"
+          trap 'hdiutil detach "$MOUNT_DIR" -quiet 2>/dev/null || true; rm -rf "$MOUNT_DIR"' EXIT
+          ARM_DMG="$(ls release/*-mac-arm64.dmg | head -n 1)"
+          hdiutil attach "$ARM_DMG" -mountpoint "$MOUNT_DIR" -nobrowse -quiet
+          codesign --verify --deep --strict --verbose=2 "$MOUNT_DIR/Colima Desktop.app"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-electron-releases

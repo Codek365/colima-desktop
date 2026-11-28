@@ -22884,7 +22884,7 @@ async function pruneUnused(scope) {
 }
 
 // src/index.ts
-var VERSION = "1.1.0";
+var VERSION = "1.1.1";
 var CHARACTER_LIMIT = 25e3;
 function truncateText(text) {
   if (text.length <= CHARACTER_LIMIT) return text;

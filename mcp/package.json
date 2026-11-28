@@ -1,6 +1,6 @@
 {
   "name": "colima-desktop-mcp-workspace",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Build and test workspace for the colima-desktop-mcp server and CLI.",
   "scripts": {

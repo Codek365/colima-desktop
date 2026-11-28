@@ -2,12 +2,12 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${1:-1.1.0}"
+VERSION="${1:-1.1.1}"
 ARCH_MODE="${2:-all}"
 
 if [[ "$VERSION" == --* ]]; then
   ARCH_MODE="${VERSION#--arch=}"
-  VERSION="1.1.0"
+  VERSION="1.1.1"
 fi
 if [[ "$ARCH_MODE" == "--arch" ]]; then
   ARCH_MODE="${3:-all}"
@@ -126,7 +126,8 @@ package_target() {
 </plist>
 EOF
 
-  codesign --force --deep --sign - "$app_dir"
+  xattr -cr "$app_dir"
+  codesign --force --deep --sign - --identifier "$BUNDLE_ID" "$app_dir"
   plutil -lint "$contents_dir/Info.plist" >/dev/null
   codesign --verify --deep --strict "$app_dir"
 
@@ -136,9 +137,23 @@ EOF
 
   ditto -c -k --sequesterRsrc --keepParent "$app_dir" "$zip_out"
 
-  cp -R "$app_dir" "$dmg_src/"
+  ditto "$app_dir" "$dmg_src/$APP_NAME.app"
   ln -s /Applications "$dmg_src/Applications"
+  cat > "$dmg_src/README - Apple Silicon Gatekeeper.txt" <<'NOTE'
+Colima Desktop is open-source software (MIT) signed ad-hoc without a paid Apple Developer ID.
+
+On Apple Silicon Macs (macOS 15 to macOS 27), downloading a DMG in Safari or Chrome adds Apple's com.apple.quarantine attribute, which can cause macOS to say:
+  "Colima Desktop" is damaged and can't be opened.
+
+Fix after dragging Colima Desktop.app into /Applications:
+  xattr -cr "/Applications/Colima Desktop.app"
+
+Or install cleanly without quarantine (SHA-256 verified):
+  curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash
+NOTE
+  codesign --verify --deep --strict "$dmg_src/$APP_NAME.app"
   hdiutil create -volname "$APP_NAME" -srcfolder "$dmg_src" -ov -format UDZO "$dmg_out" >/dev/null
+  codesign --force --sign - "$dmg_out"
 
   echo "✓ $zip_out"
   echo "✓ $dmg_out"

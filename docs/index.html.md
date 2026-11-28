@@ -39,30 +39,31 @@ claude mcp add colima-desktop -- npx -y github:Codek365/colima-desktop
 | Built-in PTY Terminal & File Browser | Yes | Yes | Yes |
 | Built-in MCP Server (stdio) | Yes | Partial | No |
 
-## Downloads (v1.1.0)
+## Downloads (v1.1.1)
 
-- Release Page: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0
+- macOS One-Line Installer (SHA-256 verified, zero Gatekeeper quarantine): `curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash`
+- Release Page: https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1
 - Source Repository: https://github.com/Codek365/colima-desktop
-- Checksums: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/SHA256SUMS.txt
+- Checksums: https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/SHA256SUMS.txt
 
 ### macOS Native SwiftUI
-- Universal (Apple Silicon + Intel): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-Native-1.1.0-macos-universal.dmg
-- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-Native-1.1.0-macos-arm64.dmg
-- Intel (x86_64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-Native-1.1.0-macos-x86_64.dmg
+- Universal (Apple Silicon + Intel): https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-Native-1.1.1-macos-universal.dmg
+- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-Native-1.1.1-macos-arm64.dmg
+- Intel (x86_64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-Native-1.1.1-macos-x86_64.dmg
 
 ### macOS Cross-Platform
-- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-mac-arm64.dmg
-- Intel (x64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-mac-x64.dmg
+- Apple Silicon (arm64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-mac-arm64.dmg
+- Intel (x64): https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-mac-x64.dmg
 
 ### Windows
-- x64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-win-x64-setup.exe
-- ARM64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-win-arm64-setup.exe
+- x64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-win-x64-setup.exe
+- ARM64 Installer: https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-win-arm64-setup.exe
 
 ### Linux
-- x86_64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-x86_64.AppImage
-- amd64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-amd64.deb
-- ARM64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-arm64.AppImage
-- ARM64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.1.0/Colima-Desktop-1.1.0-linux-arm64.deb
+- x86_64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-linux-x86_64.AppImage
+- amd64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-linux-amd64.deb
+- ARM64 AppImage: https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-linux-arm64.AppImage
+- ARM64 DEB: https://github.com/Codek365/colima-desktop/releases/download/v1.1.1/Colima-Desktop-1.1.1-linux-arm64.deb
 
 ## Community & Support
 

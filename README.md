@@ -2,7 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-codek365.github.io-10B981?style=flat-square)](https://codek365.github.io/colima-desktop/)
 [![llms.txt](https://img.shields.io/badge/AI_Discovery-llms.txt-6366F1?style=flat-square)](https://codek365.github.io/colima-desktop/llms.txt)
-[![Release](https://img.shields.io/github/v/release/Codek365/colima-desktop?style=flat-square&color=06B6D4)](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0)
+[![Release](https://img.shields.io/github/v/release/Codek365/colima-desktop?style=flat-square&color=06B6D4)](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
 **An OrbStack-style desktop UI and MCP server powered by open-source Colima, Lima, and Docker** across **macOS (Apple Silicon `arm64`, Intel `x86_64`, Universal)**, **Windows (`x64`, `arm64` via WSL2)**, and **Linux (`x64`, `arm64`)**.
@@ -92,7 +92,18 @@ Machine-readable documentation ([llmstxt.org](https://llmstxt.org/)):
 
 ## Downloads
 
-Download verified installers for all platforms plus `colima-desktop-mcp.cjs` from [**GitHub Releases (v1.1.0)**](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.0):
+Download verified installers for all platforms plus `colima-desktop-mcp.cjs` from [**GitHub Releases (v1.1.1)**](https://github.com/Codek365/colima-desktop/releases/tag/v1.1.1), or install cleanly on macOS without Gatekeeper quarantine:
+
+```bash
+# Recommended on macOS (Apple Silicon & Intel, SHA-256 verified, zero Gatekeeper warning):
+curl -fsSL https://codek365.github.io/colima-desktop/install.sh | bash
+
+# Homebrew Cask:
+brew install --cask https://raw.githubusercontent.com/Codek365/colima-desktop/main/Casks/colima-desktop.rb
+
+# If downloaded in browser & macOS shows "is damaged and can't be opened":
+xattr -cr "/Applications/Colima Desktop.app"
+```
 
 | Platform | Architecture | Packages |
 | --- | --- | --- |
@@ -106,7 +117,7 @@ Download verified installers for all platforms plus `colima-desktop-mcp.cjs` fro
 ### macOS Native SwiftUI (`Sources/`)
 ```bash
 swift build && swift run ColimaDesktopCheck --live
-./scripts/build-macos-release.sh 1.1.0
+./scripts/build-macos-release.sh 1.1.1
 make install
 ```
 

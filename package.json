@@ -1,6 +1,6 @@
 {
   "name": "colima-desktop-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Zero-config MCP server and CLI diagnostics bridge for Colima Desktop (macOS, Windows WSL2, Linux).",
   "license": "MIT",
   "repository": {
